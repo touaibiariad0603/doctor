@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espace Patient | Réservation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="Logo" /><div><strong>Cabinet Médical Marinaz</strong><span>Espace patient</span></div></a>
+    <nav><a href="index.html">Accueil</a><a href="doctor.html">Médecin</a></nav>
+  </header>
+
+  <main class="page-wrap patient-layout">
+    <section class="page-intro">
+      <p class="pill">Espace patient</p>
+      <h1>Réservez votre consultation depuis chez vous.</h1>
+      <p>Le patient peut demander un rendez-vous, voir son numéro de tour et suivre l’avancement sans appeler le cabinet.</p>
+    </section>
+
+    <section class="reservation-card card">
+      <div class="section-title"><h2>Formulaire de réservation</h2><span>Simple et rapide</span></div>
+      <form id="reservationForm" class="form-grid">
+        <label>Nom complet<input id="patientName" required placeholder="Ex: Ahmed Benali" /></label>
+        <label>Téléphone<input required placeholder="Ex: +213 555 000 000" /></label>
+        <label>Âge<input type="number" min="1" placeholder="Ex: 35" /></label>
+        <label>Date souhaitée<input type="date" /></label>
+        <label>Heure souhaitée<input type="time" /></label>
+        <label>Type de visite<select><option>Consultation générale</option><option>Contrôle</option><option>Suivi chronique</option><option>Urgence légère</option></select></label>
+        <label class="full">Motif de consultation<textarea placeholder="Décrivez brièvement votre problème..."></textarea></label>
+        <button class="btn primary full" type="submit">Confirmer la réservation</button>
+      </form>
+    </section>
+
+    <aside class="turn-card card">
+      <div class="live-badge"><span class="status-dot"></span> Tour mis à jour</div>
+      <h2>Tour actuel</h2>
+      <div class="big-number" id="currentTurn">04</div>
+      <p>En consultation maintenant</p>
+      <div class="ticket">
+        <span>Votre numéro</span><strong id="myTurn">Non réservé</strong>
+        <small id="estimate">Remplissez le formulaire pour générer un ticket.</small>
+      </div>
+      <div class="progress-line"><span style="width: 55%"></span></div>
+      <ul class="clean-list">
+        <li><b>Cabinet :</b> Ouvert</li>
+        <li><b>Temps moyen :</b> 15 - 20 min / patient</li>
+        <li><b>Adresse :</b> Blida, Algérie</li>
+      </ul>
+    </aside>
+  </main>
+
+  <script src="js/patient.js"></script>
+</body>
+</html>

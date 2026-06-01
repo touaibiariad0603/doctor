@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espace Médecin | Suivi Patient</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar doctor-top">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="Logo" /><div><strong>Cabinet Médical Marinaz</strong><span>Tableau de bord médecin</span></div></a>
+    <nav><a href="index.html">Accueil</a><a href="patient.html">Patient</a><button class="small-btn">Déconnexion</button></nav>
+  </header>
+
+  <main class="doctor-shell">
+    <aside class="sidebar card">
+      <div class="doctor-profile">
+        <div class="avatar">Dr</div>
+        <div><strong>Dr. Marinaz</strong><span>Médecine générale</span></div>
+      </div>
+      <a class="active" href="#tours">Gestion des tours</a>
+      <a href="#dossier">Dossier patient</a>
+      <a href="#suivi">Suivi de patient</a>
+      <a href="#ordonnance">Ordonnance</a>
+    </aside>
+
+    <section class="doctor-content">
+      <div class="dashboard-head">
+        <div><p class="pill">Espace médecin</p><h1>Gestion complète des consultations et suivi patient.</h1></div>
+        <button id="nextPatient" class="btn primary">Terminer et appeler le suivant</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat card"><span>Tour actuel</span><strong id="statTurn">04</strong><small id="statName">Nadia B.</small></div>
+        <div class="stat card"><span>En attente</span><strong>07</strong><small>Patients aujourd’hui</small></div>
+        <div class="stat card"><span>Terminées</span><strong>12</strong><small>Consultations</small></div>
+        <div class="stat card"><span>Suivi prioritaire</span><strong>03</strong><small>À contrôler</small></div>
+      </div>
+
+      <section id="tours" class="grid-2">
+        <div class="card">
+          <div class="section-title"><h2>File d’attente</h2><span>Patients du jour</span></div>
+          <input id="searchPatient" class="search" placeholder="Rechercher par nom, téléphone ou motif..." />
+          <div id="queueList" class="queue-list"></div>
+        </div>
+
+        <div id="dossier" class="card patient-file">
+          <div class="section-title"><h2>Dossier patient</h2><span id="fileStatus">En consultation</span></div>
+          <div id="patientDetails"></div>
+        </div>
+      </section>
+
+      <section id="suivi" class="card follow-up-card">
+        <div class="section-title"><h2>Suivi de patient</h2><span>Dernières visites, évolution et prochains contrôles</span></div>
+        <div class="follow-grid">
+          <div>
+            <h3>Résumé médical</h3>
+            <div id="medicalSummary" class="summary-box"></div>
+            <h3 class="mt">Prochain suivi recommandé</h3>
+            <form class="follow-form">
+              <label>Date du prochain contrôle<input type="date" value="2026-06-15" /></label>
+              <label>Priorité<select><option>Normale</option><option>Haute</option><option>Urgente</option></select></label>
+              <label class="full">Note de suivi<textarea id="followNote">Contrôler l’évolution des symptômes et comparer avec la dernière visite.</textarea></label>
+              <button type="button" class="btn secondary">Enregistrer le suivi</button>
+            </form>
+          </div>
+          <div>
+            <h3>Historique des dernières visites</h3>
+            <div id="visitTimeline" class="timeline"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ordonnance" class="card prescription-card">
+        <div class="section-title"><h2>Ordonnance</h2><span>Rédaction et impression</span></div>
+        <div class="prescription-grid">
+          <div>
+            <label>Diagnostic du jour<input id="diagnosisInput" value="Syndrome grippal léger" /></label>
+            <label>Traitement<textarea id="rxText">Paracétamol 1000mg : 1 comprimé matin et soir pendant 3 jours
+Vitamine C : 1 comprimé par jour pendant 7 jours
+Repos + hydratation
+Revenir si fièvre persistante après 48h</textarea></label>
+            <button id="printRx" class="btn primary">Imprimer l’ordonnance</button>
+          </div>
+          <div id="printArea" class="rx-preview">
+            <div class="rx-head"><img src="assets/logo.png" alt="Logo" /><div><strong>Cabinet Médical Marinaz</strong><span>Médecine générale • Blida</span></div></div>
+            <div class="rx-meta"><span><b>Patient :</b> <em id="rxPatient">Nadia B.</em></span><span><b>Date :</b> 01/06/2026</span></div>
+            <h3>Ordonnance médicale</h3>
+            <p><b>Diagnostic :</b> <span id="rxDiagnosis">Syndrome grippal léger</span></p>
+            <pre id="rxPreviewText"></pre>
+            <div class="signature">Signature et cachet du médecin</div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="js/doctor.js"></script>
+</body>
+</html>
